@@ -1,0 +1,41 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+/backend/vendor/
+/ai-service/__pycache__/
+/ai-service/.venv/
+/ai-service/venv/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+backend/storage/logs/*.log
+
+# Compiled
+*.pyc
+*.pyo
+
+# FAISS indexes
+ai-service/data/*.index
+ai-service/data/*.pkl
+
+# Docker volumes
+docker/data/
+
+# Coverage
+coverage/
+.coverage
+htmlcov/

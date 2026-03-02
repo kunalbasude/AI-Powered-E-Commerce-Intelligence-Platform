@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — AI Commerce Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../assets/css/dashboard.css" rel="stylesheet" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-wrapper" style="max-width:680px;">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <h4 class="fw-bold mb-0">AI Commerce</h4>
+        <p class="text-muted small mb-0">Intelligence Platform</p>
+      </div>
+
+      <h5 class="fw-semibold text-center mb-1">Start your free trial</h5>
+      <p class="text-muted text-center small mb-4">No credit card required · Cancel anytime</p>
+
+      <div id="registerAlert" class="alert alert-danger d-none"></div>
+
+      <!-- Plan Picker -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Choose your plan</label>
+        <div class="row g-2">
+          <div class="col-6 col-md-3">
+            <input type="radio" class="btn-check" name="plan" id="planFree" value="free" checked />
+            <label class="btn btn-outline-secondary w-100 text-start p-2" for="planFree">
+              <span class="fw-semibold d-block">Free</span>
+              <span class="small text-muted">₹0/mo</span>
+            </label>
+          </div>
+          <div class="col-6 col-md-3">
+            <input type="radio" class="btn-check" name="plan" id="planStarter" value="starter" />
+            <label class="btn btn-outline-primary w-100 text-start p-2" for="planStarter">
+              <span class="fw-semibold d-block">Starter</span>
+              <span class="small text-muted">₹999/mo</span>
+            </label>
+          </div>
+          <div class="col-6 col-md-3">
+            <input type="radio" class="btn-check" name="plan" id="planPro" value="professional" />
+            <label class="btn btn-outline-primary w-100 text-start p-2 position-relative" for="planPro">
+              <span class="badge bg-success position-absolute top-0 end-0 m-1" style="font-size:0.6rem;">Popular</span>
+              <span class="fw-semibold d-block">Pro</span>
+              <span class="small text-muted">₹2,999/mo</span>
+            </label>
+          </div>
+          <div class="col-6 col-md-3">
+            <input type="radio" class="btn-check" name="plan" id="planEnterprise" value="enterprise" />
+            <label class="btn btn-outline-dark w-100 text-start p-2" for="planEnterprise">
+              <span class="fw-semibold d-block">Enterprise</span>
+              <span class="small text-muted">Custom</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Full Name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" name="name" class="form-control" placeholder="Jane Doe" required />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Work Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" name="email" class="form-control" placeholder="jane@company.com" required />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Store Name</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-shop"></i></span>
+              <input type="text" name="store_name" class="form-control" placeholder="My Awesome Store" required />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Store Domain</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+              <input type="text" name="domain" class="form-control" placeholder="mystore" required />
+              <span class="input-group-text">.aicommerce.app</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" id="passInput" name="password" class="form-control" placeholder="Min 8 characters" required minlength="8" />
+              <button type="button" class="btn btn-outline-secondary" id="togglePass" tabindex="-1">
+                <i class="bi bi-eye" id="eyeIcon2"></i>
+              </button>
+            </div>
+            <div class="progress mt-1" style="height:4px;"><div id="strengthBar" class="progress-bar" style="width:0%"></div></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">Confirm Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              <input type="password" name="password_confirmation" class="form-control" placeholder="Repeat password" required />
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="termsCheck" required />
+              <label class="form-check-label small" for="termsCheck">
+                I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 btn-lg mt-4" id="registerBtn">
+          <span id="regBtnText">Create Account</span>
+          <span id="regSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+        </button>
+      </form>
+
+      <p class="text-center text-muted small mt-3 mb-0">
+        Already have an account? <a href="login.html" class="text-primary fw-medium">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script>
+    if (window.api.getToken()) window.location.href = 'dashboard.html';
+
+    // Password toggle
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const inp  = document.getElementById('passInput');
+      const icon = document.getElementById('eyeIcon2');
+      inp.type   = inp.type === 'password' ? 'text' : 'password';
+      icon.className = inp.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+    });
+
+    // Password strength
+    document.getElementById('passInput').addEventListener('input', function () {
+      const val  = this.value;
+      const bar  = document.getElementById('strengthBar');
+      let score  = 0;
+      if (val.length >= 8)  score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^a-zA-Z0-9]/.test(val)) score++;
+      const pct   = score * 25;
+      const color = ['', 'bg-danger', 'bg-warning', 'bg-info', 'bg-success'][score];
+      bar.style.width = pct + '%';
+      bar.className   = 'progress-bar ' + color;
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const plan = document.querySelector('[name="plan"]:checked')?.value || 'free';
+      data.plan  = plan;
+
+      if (data.password !== data.password_confirmation) {
+        document.getElementById('registerAlert').textContent = 'Passwords do not match.';
+        document.getElementById('registerAlert').classList.remove('d-none');
+        return;
+      }
+
+      const btn     = document.getElementById('registerBtn');
+      const spinner = document.getElementById('regSpinner');
+      const btnText = document.getElementById('regBtnText');
+      const alert   = document.getElementById('registerAlert');
+
+      alert.classList.add('d-none');
+      btn.disabled     = true;
+      spinner.classList.remove('d-none');
+      btnText.textContent = 'Creating account…';
+
+      try {
+        await window.api.register(data);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        alert.textContent = err.message || 'Registration failed. Please try again.';
+        alert.classList.remove('d-none');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('d-none');
+        btnText.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

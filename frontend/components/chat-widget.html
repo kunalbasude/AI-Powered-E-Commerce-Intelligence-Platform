@@ -1,0 +1,54 @@
+<!-- Chat Widget Component -->
+<div id="chatFab" class="chat-fab" title="AI Assistant" aria-label="Open AI Chat">
+  <i class="bi bi-robot fs-5"></i>
+  <span class="chat-fab-badge" id="chatFabBadge" style="display:none;"></span>
+</div>
+
+<div id="chatWidget" class="chat-widget">
+  <div class="chat-widget-header">
+    <div class="d-flex align-items-center gap-2">
+      <div class="chat-bot-avatar"><i class="bi bi-robot"></i></div>
+      <div>
+        <p class="mb-0 fw-semibold small">AI Assistant</p>
+        <span class="text-success d-flex align-items-center gap-1" style="font-size:0.7rem;">
+          <span class="dot bg-success d-inline-block rounded-circle" style="width:6px;height:6px;"></span>
+          Online
+        </span>
+      </div>
+    </div>
+    <div class="d-flex gap-1">
+      <a href="ai-chat.html" class="btn btn-sm btn-icon text-white" title="Open full chat">
+        <i class="bi bi-arrows-angle-expand"></i>
+      </a>
+      <button id="chatClose" class="btn btn-sm btn-icon text-white" title="Close">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Suggested queries (shown when empty) -->
+  <div id="chatSuggestions" class="chat-suggestions p-2 border-bottom">
+    <p class="text-muted mb-1" style="font-size:0.7rem;">Try asking:</p>
+    <div class="d-flex flex-wrap gap-1">
+      <button class="suggested-query btn btn-sm btn-outline-secondary" style="font-size:0.7rem;">📦 Low stock items</button>
+      <button class="suggested-query btn btn-sm btn-outline-secondary" style="font-size:0.7rem;">📈 Today's revenue</button>
+      <button class="suggested-query btn btn-sm btn-outline-secondary" style="font-size:0.7rem;">🛒 Pending orders</button>
+      <button class="suggested-query btn btn-sm btn-outline-secondary" style="font-size:0.7rem;">🔍 Top products</button>
+    </div>
+  </div>
+
+  <div id="chatWidgetMessages" class="chat-widget-messages"></div>
+
+  <form id="chatWidgetForm" class="chat-widget-footer">
+    <input
+      type="text"
+      id="chatWidgetInput"
+      class="form-control form-control-sm"
+      placeholder="Ask anything about your store…"
+      autocomplete="off"
+    />
+    <button type="submit" class="btn btn-primary btn-sm chat-send-btn">
+      <i class="bi bi-send-fill"></i>
+    </button>
+  </form>
+</div>

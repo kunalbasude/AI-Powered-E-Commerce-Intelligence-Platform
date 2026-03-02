@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders — AI Commerce Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../assets/css/dashboard.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="layout-wrapper">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <div><span class="brand-name">AI Commerce</span><span class="brand-tagline">Intelligence</span></div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-menu">
+          <li><a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a></li>
+          <li><a href="products.html" class="sidebar-link"><i class="bi bi-box-seam"></i><span>Products</span></a></li>
+          <li><a href="orders.html" class="sidebar-link active"><i class="bi bi-bag-check"></i><span>Orders</span></a></li>
+          <li><a href="inventory.html" class="sidebar-link"><i class="bi bi-archive"></i><span>Inventory</span></a></li>
+          <li><a href="analytics.html" class="sidebar-link"><i class="bi bi-bar-chart-line"></i><span>Analytics</span></a></li>
+          <li><a href="search.html" class="sidebar-link"><i class="bi bi-search"></i><span>AI Search</span></a></li>
+          <li><a href="ai-chat.html" class="sidebar-link"><i class="bi bi-robot"></i><span>AI Assistant</span></a></li>
+          <li><a href="settings.html" class="sidebar-link"><i class="bi bi-gear"></i><span>Settings</span></a></li>
+          <li><a href="#" class="sidebar-link" id="logoutBtn"><i class="bi bi-box-arrow-left"></i><span>Logout</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-content">
+      <header class="top-navbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-sm btn-icon" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+          <nav aria-label="breadcrumb" class="d-none d-md-block">
+            <ol class="breadcrumb mb-0 small">
+              <li class="breadcrumb-item"><a href="dashboard.html" class="text-muted text-decoration-none">Home</a></li>
+              <li class="breadcrumb-item active fw-medium">Orders</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-icon" id="darkModeToggle"><i class="bi bi-moon"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-sm d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+              <div class="navbar-user-avatar"><i class="bi bi-person-fill"></i></div>
+              <span class="d-none d-md-inline small fw-medium user-name">User</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+              <li><a class="dropdown-item small text-danger" href="#" id="logoutBtn2"><i class="bi bi-box-arrow-left me-2"></i>Sign Out</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Orders</h1>
+            <p class="page-subtitle">Track and manage all customer orders.</p>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" onclick="window.api.exportReport('orders')">
+            <i class="bi bi-download me-1"></i>Export CSV
+          </button>
+        </div>
+
+        <!-- Status Quick Filters -->
+        <div class="d-flex gap-2 flex-wrap mb-4">
+          <button class="btn btn-sm btn-primary" data-status="">All Orders</button>
+          <button class="btn btn-sm btn-outline-warning" data-status="pending">Pending</button>
+          <button class="btn btn-sm btn-outline-info" data-status="confirmed">Confirmed</button>
+          <button class="btn btn-sm btn-outline-primary" data-status="processing">Processing</button>
+          <button class="btn btn-sm btn-outline-secondary" data-status="shipped">Shipped</button>
+          <button class="btn btn-sm btn-outline-success" data-status="delivered">Delivered</button>
+          <button class="btn btn-sm btn-outline-danger" data-status="cancelled">Cancelled</button>
+        </div>
+
+        <!-- Search + Filters -->
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body py-3">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-4">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text"><i class="bi bi-search"></i></span>
+                  <input type="text" class="form-control" placeholder="Search by order # or customer…" id="orderSearch" />
+                </div>
+              </div>
+              <div class="col-md-3">
+                <input type="date" class="form-control form-control-sm" id="dateFrom" placeholder="From date" />
+              </div>
+              <div class="col-md-3">
+                <input type="date" class="form-control form-control-sm" id="dateTo" placeholder="To date" />
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-sm btn-primary w-100" id="filterOrdersBtn">Filter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <tr><td colspan="7" class="text-center py-5"><div class="spinner-border text-primary"></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer bg-white d-flex justify-content-between align-items-center py-2">
+            <span class="text-muted small">Showing orders</span>
+            <div id="paginationContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal fade" id="orderDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Order Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="orderDetailBody">
+          <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+        </div>
+        <div class="modal-footer">
+          <div class="me-auto">
+            <label class="form-label fw-medium mb-1 small">Update Status:</label>
+            <div class="d-flex gap-2">
+              <select class="form-select form-select-sm" id="orderStatusSelect" style="width:160px;">
+                <option value="confirmed">Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button class="btn btn-sm btn-primary" id="updateStatusBtn">Update</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Widget -->
+  <div id="chatFab" class="chat-fab"><i class="bi bi-robot fs-5"></i></div>
+  <div id="chatWidget" class="chat-widget">
+    <div class="chat-widget-header">
+      <div class="d-flex align-items-center gap-2">
+        <div class="chat-bot-avatar"><i class="bi bi-robot"></i></div>
+        <div><p class="mb-0 fw-semibold small">AI Assistant</p></div>
+      </div>
+      <button id="chatClose" class="btn btn-sm btn-icon text-white"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="chatWidgetMessages" class="chat-widget-messages"></div>
+    <form id="chatWidgetForm" class="chat-widget-footer">
+      <input type="text" id="chatWidgetInput" class="form-control form-control-sm" placeholder="Ask about orders…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm chat-send-btn"><i class="bi bi-send-fill"></i></button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script>
+    let currentOrderId = null;
+
+    // Status quick filter buttons
+    document.querySelectorAll('[data-status]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-status]').forEach(b => b.className = b.className.replace('btn-primary','btn-outline-secondary').replace('btn-warning','btn-outline-warning').replace('btn-info','btn-outline-info').replace('btn-success','btn-outline-success').replace('btn-danger','btn-outline-danger'));
+        window.app._loadOrders({ status: this.dataset.status });
+      });
+    });
+
+    // Filter orders button
+    document.getElementById('filterOrdersBtn')?.addEventListener('click', () => {
+      window.app._loadOrders({
+        search    : document.getElementById('orderSearch')?.value,
+        date_from : document.getElementById('dateFrom')?.value,
+        date_to   : document.getElementById('dateTo')?.value,
+      });
+    });
+
+    // View order detail
+    window.app.viewOrder = async function (id) {
+      currentOrderId = id;
+      const body = document.getElementById('orderDetailBody');
+      body.innerHTML = '<div class="text-center py-4"><div class="spinner-border text-primary"></div></div>';
+      new bootstrap.Modal(document.getElementById('orderDetailModal')).show();
+      try {
+        const resp  = await window.api.getOrder(id);
+        const order = resp?.data;
+        body.innerHTML = `
+          <div class="row g-3">
+            <div class="col-md-6">
+              <p class="small text-muted mb-1">Order</p>
+              <p class="fw-semibold">#${order.id}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="small text-muted mb-1">Customer</p>
+              <p class="fw-semibold">${order.customer_name || '—'}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="small text-muted mb-1">Total</p>
+              <p class="fw-semibold text-primary">₹${parseFloat(order.total_amount).toLocaleString()}</p>
+            </div>
+            <div class="col-md-6">
+              <p class="small text-muted mb-1">Status</p>
+              ${window.app._statusBadge(order.status)}
+            </div>
+            <div class="col-12">
+              <p class="small text-muted mb-2">Order Items</p>
+              <table class="table table-sm border"><thead class="table-light"><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+              <tbody>${(order.items||[]).map(i=>`<tr><td>${window.app._escape(i.product?.name||'—')}</td><td>${i.quantity}</td><td>₹${parseFloat(i.unit_price).toLocaleString()}</td><td>₹${parseFloat(i.total_price).toLocaleString()}</td></tr>`).join('')}</tbody></table>
+            </div>
+          </div>`;
+        document.getElementById('orderStatusSelect').value = order.status;
+      } catch (err) {
+        body.innerHTML = `<p class="text-danger text-center">${err.message}</p>`;
+      }
+    };
+
+    document.getElementById('updateStatusBtn')?.addEventListener('click', async () => {
+      if (!currentOrderId) return;
+      const status = document.getElementById('orderStatusSelect').value;
+      try {
+        await window.api.updateOrderStatus(currentOrderId, status);
+        window.app.showToast('Order status updated!');
+        bootstrap.Modal.getInstance(document.getElementById('orderDetailModal'))?.hide();
+        window.app._loadOrders();
+      } catch (err) {
+        window.app.showToast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

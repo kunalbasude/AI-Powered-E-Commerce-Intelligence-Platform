@@ -1,0 +1,101 @@
+<!-- Sidebar Component -->
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-graph-up-arrow"></i></div>
+      <div>
+        <span class="brand-name">AI Commerce</span>
+        <span class="brand-tagline">Intelligence</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main Menu</div>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="bi bi-speedometer2"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a href="products.html" class="sidebar-link">
+          <i class="bi bi-box-seam"></i>
+          <span>Products</span>
+        </a>
+      </li>
+      <li>
+        <a href="orders.html" class="sidebar-link">
+          <i class="bi bi-bag-check"></i>
+          <span>Orders</span>
+          <span class="sidebar-badge" id="pendingOrdersBadge"></span>
+        </a>
+      </li>
+      <li>
+        <a href="inventory.html" class="sidebar-link">
+          <i class="bi bi-archive"></i>
+          <span>Inventory</span>
+          <span class="sidebar-badge bg-warning text-dark" id="lowStockBadge"></span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-section-label mt-3">Analytics & AI</div>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="analytics.html" class="sidebar-link">
+          <i class="bi bi-bar-chart-line"></i>
+          <span>Analytics</span>
+        </a>
+      </li>
+      <li>
+        <a href="search.html" class="sidebar-link">
+          <i class="bi bi-search"></i>
+          <span>AI Search</span>
+          <span class="sidebar-badge bg-primary ms-auto">AI</span>
+        </a>
+      </li>
+      <li>
+        <a href="ai-chat.html" class="sidebar-link">
+          <i class="bi bi-robot"></i>
+          <span>AI Assistant</span>
+          <span class="sidebar-badge bg-primary ms-auto">AI</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-section-label mt-3">Account</div>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="settings.html" class="sidebar-link">
+          <i class="bi bi-gear"></i>
+          <span>Settings</span>
+        </a>
+      </li>
+      <li>
+        <a href="login.html" class="sidebar-link" id="logoutBtn">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Logout</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="subscription-badge" id="sidebarPlanBadge">
+      <i class="bi bi-lightning-charge-fill me-1"></i>
+      <span id="sidebarPlanName">Free Plan</span>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar-sm">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <div class="user-info">
+        <span class="user-name small fw-semibold">User</span>
+        <span class="text-muted" style="font-size:0.7rem;" id="sidebarUserEmail">—</span>
+      </div>
+    </div>
+  </div>
+</aside>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
